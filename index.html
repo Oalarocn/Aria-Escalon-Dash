@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presupuesto Personal</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- ============ AUTENTICACIÓN ============ -->
+  <div id="auth-view" class="auth-view">
+    <div class="auth-card">
+      <h1 class="brand">💰 Presupuesto Personal</h1>
+
+      <!-- Login -->
+      <form id="login-form" class="auth-form">
+        <h2>Iniciar sesión</h2>
+        <label>Usuario
+          <input type="text" id="login-user" autocomplete="username" required />
+        </label>
+        <label>Contraseña
+          <input type="password" id="login-pass" autocomplete="current-password" required />
+        </label>
+        <p class="auth-error" id="login-error"></p>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <p class="auth-switch">¿Sin cuenta? <a href="#" id="to-register">Crear usuario</a></p>
+      </form>
+
+      <!-- Registro -->
+      <form id="register-form" class="auth-form hidden">
+        <h2>Crear usuario</h2>
+        <label>Usuario
+          <input type="text" id="reg-user" autocomplete="username" required />
+        </label>
+        <label>Contraseña
+          <input type="password" id="reg-pass" autocomplete="new-password" required minlength="3" />
+        </label>
+        <label>Repetir contraseña
+          <input type="password" id="reg-pass2" autocomplete="new-password" required />
+        </label>
+        <p class="auth-error" id="reg-error"></p>
+        <button type="submit" class="btn btn-primary">Crear y entrar</button>
+        <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="to-login">Iniciar sesión</a></p>
+      </form>
+      <p class="auth-note">Tus datos se guardan únicamente en este dispositivo (almacenamiento local del navegador).</p>
+    </div>
+  </div>
+
+  <!-- ============ APLICACIÓN ============ -->
+  <div id="app-view" class="app-view hidden">
+    <header class="app-header">
+      <div class="app-title">💰 Presupuesto</div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="budget">Presupuesto</button>
+        <button class="tab" data-tab="investments">Inversiones</button>
+        <button class="tab" data-tab="provisions">Provisiones</button>
+        <button class="tab" data-tab="movements">Movimientos</button>
+        <button class="tab" data-tab="settings">Ajustes</button>
+      </nav>
+      <div class="header-right">
+        <span id="who" class="who"></span>
+        <button id="logout" class="btn btn-ghost">Salir</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- DASHBOARD -->
+      <section class="panel active" id="panel-dashboard"></section>
+      <!-- PRESUPUESTO -->
+      <section class="panel" id="panel-budget"></section>
+      <!-- INVERSIONES -->
+      <section class="panel" id="panel-investments"></section>
+      <!-- PROVISIONES -->
+      <section class="panel" id="panel-provisions"></section>
+      <!-- MOVIMIENTOS -->
+      <section class="panel" id="panel-movements"></section>
+      <!-- AJUSTES -->
+      <section class="panel" id="panel-settings"></section>
+    </main>
+    <footer class="app-footer">Datos guardados localmente · Uso personal</footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
